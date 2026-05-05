@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   Undo2,
   Users,
+  MessageCircle,
   LogOut,
   ChevronLeft,
   ChevronRight,
@@ -34,6 +35,7 @@ const navItems = [
   { href: '/dashboard/purchase', label: 'Purchases', icon: ShoppingBag, adminOnly: true },
   { href: '/dashboard/returns', label: 'Returns', icon: Undo2, adminOnly: true },
   { href: '/dashboard/users', label: 'Users', icon: Users, adminOnly: true },
+  { href: '/dashboard/chat', label: 'AI Chat', icon: MessageCircle, adminOnly: false },
 ];
 
 export default function Sidebar({ collapsed, onToggle }: SidebarProps) {

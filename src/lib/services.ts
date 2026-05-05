@@ -81,6 +81,21 @@ export const returnService = {
   findOne: (id: string) => api.get(`/returns/${id}`),
 };
 
+// AI Chat — uses raw axios to bypass response interceptor
+import axios from 'axios';
+
+const aiApi = axios.create({
+  baseURL: '/api/proxy',
+  headers: { 'Content-Type': 'application/json' },
+});
+
+export const aiChatService = {
+  sendMessage: (message: string, history?: { role: string; content: string }[]) =>
+    aiApi.post('/ai/chat', { message, history: history || [] }),
+  getHistory: () => aiApi.get('/ai/chat/history'),
+  clearHistory: () => aiApi.delete('/ai/chat/history'),
+};
+
 // Health
 export const healthService = {
   check: () => api.get('/health'),

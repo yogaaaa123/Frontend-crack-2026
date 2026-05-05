@@ -11,6 +11,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const { login } = useAuth();
   const router = useRouter();
 
@@ -18,11 +19,14 @@ export default function LoginPage() {
     e.preventDefault();
     if (!username || !password) return;
     setLoading(true);
+    setError('');
     try {
       await login(username, password);
-      router.push('/dashboard');
-    } catch {
-      // Error is handled in the auth context
+      // Use window.location for a full page reload to ensure cookies are picked up
+      window.location.href = '/dashboard';
+    } catch (err: any) {
+      console.error('Login error:', err?.message || err);
+      setError(err?.message || 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -45,6 +49,11 @@ export default function LoginPage() {
           {/* Login Card */}
           <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-8 border border-white/10 shadow-2xl">
             <h2 className="text-xl font-semibold text-white mb-6">Sign In</h2>
+            {error && (
+              <div className="mb-4 p-3 rounded-lg bg-red-500/20 border border-red-500/50 text-red-200 text-sm">
+                {error}
+              </div>
+            )}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-1.5">

@@ -7,12 +7,19 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      router.push('/dashboard');
-    } else {
+    // Check auth via API (cookie-based)
+    fetch('/api/auth/me').then(async (res) => {
+      if (res.ok) {
+        const data = await res.json();
+        if (data.user) {
+          router.push('/dashboard');
+          return;
+        }
+      }
       router.push('/login');
-    }
+    }).catch(() => {
+      router.push('/login');
+    });
   }, [router]);
 
   return (

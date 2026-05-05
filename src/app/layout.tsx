@@ -16,6 +16,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Inventory Management System",
   description: "Enterprise Inventory Management System",
+  other: {
+    'darkreader-lock': '',
+  },
 };
 
 export default function RootLayout({
@@ -27,8 +30,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full">
+      <body className="min-h-full" suppressHydrationWarning>
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
